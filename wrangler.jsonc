@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "browse-files-openheritage",
+  "main": "src/index.js",
+  "account_id": "211195b9bf606f797a6d2dbc0bf41791",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
+  // An edge cache in front of the Worker, driven by each answer's cache headers. A deploy starts it cold.
+  "cache": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "browse.files.openheritage.uk", "custom_domain": true }],
+  // The bucket behind files.openheritage.uk. This Worker only lists it, and never writes.
+  "r2_buckets": [{ "binding": "BUILDS", "bucket_name": "openheritage-builds" }]
+}

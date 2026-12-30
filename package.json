@@ -1,0 +1,14 @@
+{
+  "name": "browse-files-openheritage",
+  "private": true,
+  "description": "browse.files.openheritage.uk, a plain list of the files at files.openheritage.uk",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
